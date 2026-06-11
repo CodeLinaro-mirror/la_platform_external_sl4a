@@ -36,6 +36,7 @@ java_library {
         "aosp_test_rcs_client_base",
         "com.uwb.support.ccc",
         "com.uwb.support.fira",
+        "statslog-cellbroadcast-module",
     ],
 
     sdk_version: "core_platform",
