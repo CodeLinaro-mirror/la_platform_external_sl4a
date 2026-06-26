@@ -94,7 +94,7 @@ public class BluetoothFacade extends RpcReceiver {
             String action = intent.getAction();
             if (action.equals(BluetoothDevice.ACTION_FOUND)) {
                 BluetoothDevice device = intent.getParcelableExtra(
-                        BluetoothDevice.EXTRA_DEVICE);
+                        BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 Log.d("Found device " + device.getAlias());
                 if (!DiscoveredDevices.containsKey(device.getAddress())) {
                     String name = device.getAlias();
@@ -426,8 +426,9 @@ public class BluetoothFacade extends RpcReceiver {
         try {
             SynchronousResultReceiver.Result result = receiver.awaitResult(1000);
             if (result.bundle != null) {
-                return result.bundle.getParcelable(BatteryStats.RESULT_RECEIVER_CONTROLLER_KEY)
-                    .toString();
+                return result.bundle.getParcelable(
+                        BatteryStats.RESULT_RECEIVER_CONTROLLER_KEY,
+                        android.bluetooth.BluetoothActivityEnergyInfo.class).toString();
             }
         } catch (TimeoutException e) {
             Log.e("getControllerActivityEnergyInfo timed out");

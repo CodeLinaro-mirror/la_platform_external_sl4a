@@ -292,8 +292,8 @@ public class BluetoothLeScanFacade extends RpcReceiver {
         @Override
         public void onReceive(Context context, Intent intent) {
             Log.d("TEST onReceive( " + context + ", " + intent + ")");
-            ArrayList<ScanResult> results = intent
-                    .getParcelableArrayListExtra(BluetoothLeScanner.EXTRA_LIST_SCAN_RESULT);
+            ArrayList<ScanResult> results = intent.getParcelableArrayListExtra(
+                    BluetoothLeScanner.EXTRA_LIST_SCAN_RESULT, ScanResult.class);
             if (results != null && results.size() > 0) {
                 for (final ScanResult result : results) {
                     Log.d(

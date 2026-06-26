@@ -214,7 +214,8 @@ public class BluetoothConnectionFacade extends RpcReceiver {
             String action = intent.getAction();
             // The specified device is found.
             if (action.equals(BluetoothDevice.ACTION_FOUND)) {
-                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                BluetoothDevice device = intent.getParcelableExtra(
+                        BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 if (BluetoothFacade.deviceMatch(device, mDeviceID)) {
                     Log.d("Found device " + device.getAlias() + " for connection.");
                     mBluetoothAdapter.cancelDiscovery();
@@ -230,7 +231,8 @@ public class BluetoothConnectionFacade extends RpcReceiver {
                 boolean status = mDevice.fetchUuidsWithSdp();
                 Log.d("Initiated ACL connection: " + status);
             } else if (action.equals(BluetoothDevice.ACTION_UUID)) {
-                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                BluetoothDevice device = intent.getParcelableExtra(
+                        BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 if (BluetoothFacade.deviceMatch(device, mDeviceID)) {
                     Log.d("Initiating connections.");
                     connectProfile(device, mDeviceID);
@@ -263,7 +265,8 @@ public class BluetoothConnectionFacade extends RpcReceiver {
             String action = intent.getAction();
             // The specified device is found.
             if (action.equals(BluetoothDevice.ACTION_FOUND)) {
-                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                BluetoothDevice device = intent.getParcelableExtra(
+                        BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 if (BluetoothFacade.deviceMatch(device, mDeviceID)) {
                     Log.d("Found device " + device.getAlias() + " for connection.");
                     mEventFacade.postEvent("Discovery" + mDeviceID, mGoodNews);
@@ -292,7 +295,8 @@ public class BluetoothConnectionFacade extends RpcReceiver {
                 }
             } else if (action.equals(BluetoothDevice.ACTION_BOND_STATE_CHANGED)) {
                 Log.d("Bond state changing.");
-                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                BluetoothDevice device = intent.getParcelableExtra(
+                        BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 if (BluetoothFacade.deviceMatch(device, mDeviceID)) {
                     int state = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1);
                     Log.d("New state is " + state);
@@ -319,7 +323,8 @@ public class BluetoothConnectionFacade extends RpcReceiver {
             String action = intent.getAction();
             Log.d("Action received: " + action);
 
-            BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+            BluetoothDevice device = intent.getParcelableExtra(
+                    BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
             // Check if received the specified device
             if (!BluetoothFacade.deviceMatch(device, mDeviceID)) {
                 Log.e("Action devices does match act: " + device + " exp " + mDeviceID);

@@ -60,8 +60,8 @@ public class MediaButtonCallback extends MediaSession.Callback {
         String action = mediaButtonIntent.getAction();
         Log.d("Received intent with action " + action);
         if (action.equals(Intent.ACTION_MEDIA_BUTTON)) {
-            KeyEvent event = (KeyEvent) mediaButtonIntent
-                                        .getParcelableExtra(Intent.EXTRA_KEY_EVENT);
+            KeyEvent event = mediaButtonIntent.getParcelableExtra(
+                    Intent.EXTRA_KEY_EVENT, KeyEvent.class);
             int keyAction = event.getAction();
             Log.d("Received KeyEvent with action " + keyAction);
             if (keyAction == KeyEvent.ACTION_DOWN) {

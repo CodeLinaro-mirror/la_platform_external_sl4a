@@ -377,7 +377,7 @@ public class SmsFacade extends RpcReceiver {
         Bundle actionParameters = new Bundle();
         actionParameters.putString(KEY_RECIPIENTS, toPhoneNumber);
         actionParameters.putString(KEY_SUBJECT_TEXT, subject);
-        Uri messageUri = actionParameters.getParcelable(KEY_MESSAGE_URI);
+        Uri messageUri = actionParameters.getParcelable(KEY_MESSAGE_URI, Uri.class);
 
         if (contentUri != null) {
             Log.d(String.format("URI String: %s", contentUri.toString()));
@@ -410,7 +410,7 @@ public class SmsFacade extends RpcReceiver {
             for (int i = 0; i < messagesParts.size(); i++) {
                 Bundle actionParameters = new Bundle();
                 actionParameters.putString(KEY_RECIPIENTS, phoneNumber);
-                Uri messageUri = actionParameters.getParcelable(KEY_MESSAGE_URI);
+                Uri messageUri = actionParameters.getParcelable(KEY_MESSAGE_URI, Uri.class);
                 sentIntents.add(createBroadcastPendingIntent(SMS_MESSAGE_SENT_ACTION, messageUri));
                 if (deliveryReportRequired) {
                     deliveredIntents.add(createBroadcastPendingIntent(
@@ -425,7 +425,7 @@ public class SmsFacade extends RpcReceiver {
             mNumExpectedSentEvents = mNumExpectedDeliveredEvents = 1;
             Bundle actionParameters = new Bundle();
             actionParameters.putString(KEY_RECIPIENTS, phoneNumber);
-            Uri messageUri = actionParameters.getParcelable(KEY_MESSAGE_URI);
+            Uri messageUri = actionParameters.getParcelable(KEY_MESSAGE_URI, Uri.class);
             mSms.sendTextMessage(phoneNumber, null, messagesParts.get(0),
                     createBroadcastPendingIntent(SMS_MESSAGE_SENT_ACTION, messageUri),
                     deliveryReportRequired ? createBroadcastPendingIntent(
