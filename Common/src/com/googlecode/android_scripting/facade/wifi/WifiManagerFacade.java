@@ -484,7 +484,8 @@ public class WifiManagerFacade extends RpcReceiver {
             String action = intent.getAction();
             if (action.equals(WifiManager.NETWORK_STATE_CHANGED_ACTION)) {
                 Log.d("Wifi network state changed.");
-                NetworkInfo nInfo = intent.getParcelableExtra(WifiManager.EXTRA_NETWORK_INFO);
+                NetworkInfo nInfo = intent.getParcelableExtra(
+                        WifiManager.EXTRA_NETWORK_INFO, NetworkInfo.class);
                 Log.d("NetworkInfo " + nInfo);
                 // If network info is of type wifi, send wifi events.
                 if (nInfo.getType() == ConnectivityManager.TYPE_WIFI) {
@@ -543,8 +544,8 @@ public class WifiManagerFacade extends RpcReceiver {
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
             if (action.equals(WifiManager.ACTION_WIFI_NETWORK_SUGGESTION_POST_CONNECTION)) {
-                WifiNetworkSuggestion networkSuggestion =
-                        intent.getParcelableExtra(WifiManager.EXTRA_NETWORK_SUGGESTION);
+                WifiNetworkSuggestion networkSuggestion = intent.getParcelableExtra(
+                        WifiManager.EXTRA_NETWORK_SUGGESTION, WifiNetworkSuggestion.class);
                 mEventFacade.postEvent(
                         "WifiNetworkSuggestionPostConnection",
                         networkSuggestion.wifiConfiguration.SSID);

@@ -46,7 +46,7 @@ public class BluetoothPairingHelper extends BroadcastReceiver {
         Bundle result = new Bundle();
         Log.d("Bluetooth pairing intent received: " + action);
         BluetoothDevice mDevice = intent.getParcelableExtra(
-                BluetoothDevice.EXTRA_DEVICE);
+                BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
         if (action.equals(BluetoothDevice.ACTION_PAIRING_REQUEST)) {
             mDevice.setMessageAccessPermission(BluetoothDevice.ACCESS_ALLOWED);
             mDevice.setPhonebookAccessPermission(

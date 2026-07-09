@@ -38,7 +38,8 @@ public class ScanBroadcastReceiver extends BroadcastReceiver {
         Log.d(TAG, "Received Intent data.");
         Intent i = new Intent(ACTION_FOUND_SIDESTEP);
         i.putParcelableArrayListExtra(BluetoothLeScanner.EXTRA_LIST_SCAN_RESULT,
-                intent.getParcelableArrayListExtra(BluetoothLeScanner.EXTRA_LIST_SCAN_RESULT));
+                intent.getParcelableArrayListExtra(
+                        BluetoothLeScanner.EXTRA_LIST_SCAN_RESULT, android.bluetooth.le.ScanResult.class));
         context.sendBroadcast(i);
     }
 

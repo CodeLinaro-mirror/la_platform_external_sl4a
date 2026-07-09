@@ -289,16 +289,18 @@ public class WifiP2pManagerFacade extends RpcReceiver {
                 }
             } else if (action.equals(WifiP2pManager.WIFI_P2P_PEERS_CHANGED_ACTION)) {
                 Log.d("Wifi P2p Peers Changed. Requesting peers.");
-                WifiP2pDeviceList peers = intent
-                        .getParcelableExtra(WifiP2pManager.EXTRA_P2P_DEVICE_LIST);
+                WifiP2pDeviceList peers = intent.getParcelableExtra(
+                        WifiP2pManager.EXTRA_P2P_DEVICE_LIST, WifiP2pDeviceList.class);
                 Log.d(peers.toString());
                 wifiP2pRequestPeers();
             } else if (action.equals(WifiP2pManager.WIFI_P2P_CONNECTION_CHANGED_ACTION)) {
                 Log.d("Wifi P2p Connection Changed.");
-                WifiP2pInfo p2pInfo = intent.getParcelableExtra(WifiP2pManager.EXTRA_WIFI_P2P_INFO);
-                NetworkInfo networkInfo = intent
-                        .getParcelableExtra(WifiP2pManager.EXTRA_NETWORK_INFO);
-                WifiP2pGroup group = intent.getParcelableExtra(WifiP2pManager.EXTRA_WIFI_P2P_GROUP);
+                WifiP2pInfo p2pInfo = intent.getParcelableExtra(
+                        WifiP2pManager.EXTRA_WIFI_P2P_INFO, WifiP2pInfo.class);
+                NetworkInfo networkInfo = intent.getParcelableExtra(
+                        WifiP2pManager.EXTRA_NETWORK_INFO, NetworkInfo.class);
+                WifiP2pGroup group = intent.getParcelableExtra(
+                        WifiP2pManager.EXTRA_WIFI_P2P_GROUP, WifiP2pGroup.class);
                 if (networkInfo.isConnected()) {
                     Log.d("Wifi P2p Connected.");
                     mResults.putParcelable("P2pInfo", p2pInfo);
@@ -309,8 +311,8 @@ public class WifiP2pManagerFacade extends RpcReceiver {
                 }
             } else if (action.equals(WifiP2pManager.WIFI_P2P_THIS_DEVICE_CHANGED_ACTION)) {
                 Log.d("Wifi P2p This Device Changed.");
-                WifiP2pDevice device = intent
-                        .getParcelableExtra(WifiP2pManager.EXTRA_WIFI_P2P_DEVICE);
+                WifiP2pDevice device = intent.getParcelableExtra(
+                        WifiP2pManager.EXTRA_WIFI_P2P_DEVICE, WifiP2pDevice.class);
                 mResults.putParcelable("Device", device);
                 mEventFacade.postEvent(mEventType + "ThisDeviceChanged", mResults);
             } else if (action.equals(WifiP2pManager.WIFI_P2P_DISCOVERY_CHANGED_ACTION)) {

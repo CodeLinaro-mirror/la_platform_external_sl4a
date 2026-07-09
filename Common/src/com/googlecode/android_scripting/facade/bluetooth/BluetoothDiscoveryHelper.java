@@ -72,7 +72,7 @@ public class BluetoothDiscoveryHelper {
             if (BluetoothDevice.ACTION_FOUND.equals(action)) {
                 // Get the BluetoothDevice object from the Intent.
                 BluetoothDevice device = intent.getParcelableExtra(
-                        BluetoothDevice.EXTRA_DEVICE);
+                        BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 Log.d("Found device " + device.getAlias());
                 // If it's already paired, skip it, because it's been listed already.
                 if (device.getBondState() != BluetoothDevice.BOND_BONDED) {

@@ -89,7 +89,7 @@ public class BluetoothA2dpFacade extends RpcReceiver {
 
             if (BluetoothA2dp.ACTION_CODEC_CONFIG_CHANGED.equals(action)) {
                 BluetoothCodecStatus codecStatus = intent.getParcelableExtra(
-                        BluetoothCodecStatus.EXTRA_CODEC_STATUS);
+                        BluetoothCodecStatus.EXTRA_CODEC_STATUS, BluetoothCodecStatus.class);
                 if (codecStatus.getCodecConfig().equals(mBluetoothCodecConfig)) {
                     mEventFacade.postEvent("BluetoothA2dpCodecConfigChanged", new Bundle());
                 }

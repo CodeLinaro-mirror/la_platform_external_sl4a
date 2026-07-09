@@ -235,7 +235,7 @@ public final class MethodDescriptor {
             param = bundle.getParcelableArray(name);
         }
         if (type.isAssignableFrom(Intent.class)) {
-            param = bundle.getParcelable(name);
+            param = bundle.getParcelable(name, Intent.class);
         }
         return param;
     }
